@@ -1,7 +1,7 @@
 type: PowerTurret
 size: 4
 outlineColor: 0c0c12
-health: 4200
+health: 3740
 alwaysUnlocked: false
 squareSprite: false
 unitSort: weakest
@@ -14,7 +14,7 @@ iterin/0.0500
 coolant: {
   type: ConsumeLiquid
   liquid: swartzite
-  amount: 0.0333
+  amount: 0.06
 }
     shoot: {
       type: ShootBarrel
@@ -40,7 +40,7 @@ shootSound: shootLancer
 shootType: {
       type: RailBulletType
       length: 185
-      damage: 54
+      damage: 44
 	  lifetime: 1
 	  hitColor: bff6b1
       pointEffectSpace: 3.1
@@ -145,7 +145,7 @@ shootType: {
           speed: 4.5
           lifetime: 70
           drag: 0.002
-          damage: 20
+          damage: 16
           pierce: true
           pierceBuilding: true
           pierceCap: 8
@@ -184,7 +184,7 @@ shootType: {
             speed: 2.6
             lifetime: 30
             drag: 0.005
-            damage: 12
+            damage: 9
             pierce: true
             pierceBuilding: true
             pierceCap: 6
@@ -220,7 +220,7 @@ shootType: {
 hasPower: false
 hasLiquids: false
 requirements: [
-  platinum/200,
+  platinum/190,
   venerium/400
   titanite/120
   geliarin/60

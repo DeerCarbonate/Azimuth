@@ -29,7 +29,7 @@ heatRequirement: 6
 overheatScale: 0.75
 maxEfficiency: 1
 hasLiquids: true
-outputLiquid: gas-geliarin/1
+outputLiquid: gas-geliarin/0.0166666666666666666666666666
 drawer: {
   type: DrawMulti
   drawers: [

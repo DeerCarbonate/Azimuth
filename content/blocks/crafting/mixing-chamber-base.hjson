@@ -27,7 +27,7 @@ requirements: [
 ]
 consumes: {
   liquids: [
-   gas-geliarin/0.955
+   gas-geliarin/0.0166666666666666666666666666
 	]
 items: [
 cobalt/3

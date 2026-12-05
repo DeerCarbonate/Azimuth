@@ -1,0 +1,1666 @@
+type: flying
+template: MissileUnitType
+controller: MissileAI
+isEnemy: false
+playerControllable: false
+allowedInPayloads: false
+outlineColor: 1b1c2500
+outlineRadius: 0
+createWreck: false
+lowAltitude: true
+useUnitCap: false
+physics: false
+hitSize: 1
+flying: true
+createScorch: false
+deathSound: none
+shadowElevation: -1
+targetable: false
+hittable: false
+deathShake: 0
+wobble: false
+envDisabled: 0
+envEnabled: -1
+hidden: true
+lifetime: 2
+missileAccelTime: 0
+rotateSpeed: 0
+fogRadius: 0
+maxRange: 0
+health: 100
+speed: 0
+armor: 0
+deathExplosionEffect: none
+loopSoundVolume: 0
+bounded: false
+drawCell: false
+drawShields: false
+trailColor: ffd27a
+trailLength: 0
+engineColor: ffd27a
+engineSize: 0
+engineOffset: 3
+engineLayer: 100
+immunities: [
+  slow
+  wet
+  spore-slowed
+  tarred
+]
+abilities: [
+  {
+    type: RegenAbility
+    percentAmount: -500
+  }
+]
+weapons: [
+  {
+    controllable: false
+    shootOnDeath: true
+    alternate: false
+    shootCone: 360
+    mirror: false
+    display: false
+    reload: 1
+    shootSound: none
+    shake: 24
+    x: 0
+    y: 0
+    bullet: {
+      type: BulletType
+      speed: 0
+      lifetime: 0
+      collides: false
+      hittable: false
+      absorbable: false
+      reflectable: false
+      keepVelocity: false
+      despawnHit: true
+      despawnEffect: none
+      smokeEffect: none
+      hitEffect: none
+      shootEffect: none
+      hitShake: 50
+      splashDamage: 30000
+      splashDamageRadius: 240
+      splashDamagePierce: true
+      status: burning
+      statusDuration: 420
+      incendAmount: 20
+      incendSpread: 220
+      incendChance: 1
+      fragOnHit: false
+      fragOnDespawn: true
+      fragBullets: 1
+      fragRandomSpread: 0
+      fragOffsetMin: 0
+      fragOffsetMax: 0
+      spawnBullets: [
+        {
+          type: BulletType
+          speed: 0
+          lifetime: 224
+          drawSize: 10000
+          collides: false
+          despawnEffect: none
+          hitEffect: none
+          keepVelocity: false
+          absorbable: false
+          reflectable: false
+          hittable: false
+          parts: [
+            {
+              type: RegionPart
+              outline: false
+              name: azimut-light
+              layer: 110.5
+              blending: additive
+              xScl: 360
+              yScl: 360
+              growX: 70
+              growY: 70
+              growProgress: {
+                type: life
+                op: curve
+                interp: pow3Out
+              }
+              color: ffb06a50
+              colorTo: ff4a1f00
+              progress: {
+                type: life
+                op: curve
+                interp: pow2Out
+              }
+            }
+            {
+              type: RegionPart
+              outline: false
+              name: azimut-light
+              layer: 110.5
+              blending: additive
+              xScl: 210
+              yScl: 210
+              color: ffd27a80
+              colorTo: ffd27a00
+              progress: {
+                type: life
+                ops: [
+                  {
+                    op: compress
+                    start: 0
+                    end: 0.75
+                  }
+                  {
+                    op: curve
+                    interp: pow3Out
+                  }
+                ]
+              }
+            }
+            {
+              type: RegionPart
+              outline: false
+              name: azimut-light
+              layer: 110.5
+              blending: additive
+              xScl: 100
+              yScl: 100
+              color: fff1c9c0
+              colorTo: fff1c900
+              progress: {
+                type: life
+                ops: [
+             {
+                    op: compress
+                    start: 0
+                    end: 0.5
+            }
+                  {
+                    op: curve
+                    interp: pow4Out
+                  }
+                ]
+              }
+            }
+            {
+              type: RegionPart
+              outline: false
+              name: azimut-light
+              layer: 110.5
+              blending: additive
+              xScl: 40
+              yScl: 40
+              color: ffffffff
+              colorTo: ffffff00
+              progress: {
+                type: life
+                ops: [
+                  {
+                    op: compress
+                    start: 0
+                    end: 0.3
+                  }
+                  {
+                    op: curve
+                    interp: pow5Out
+                  }
+                ]
+              }
+            }
+        ]
+      }
+        {
+          type: BulletType
+          speed: 0
+          lifetime: 840
+          drawSize: 6000
+          collides: false
+          despawnEffect: none
+          hitEffect: none
+          keepVelocity: false
+          absorbable: false
+          reflectable: false
+          hittable: false
+          parts: [
+            {
+              type: RegionPart
+              outline: false
+              name: azimut-light
+              layer: 110.1
+              blending: additive
+              xScl: 150
+              yScl: 150
+              color: ff6a2a28
+              colorTo: ff4a1f00
+              progress: {
+                type: life
+                op: curve
+                interp: pow2Out
+              }
+            }
+          ]
+        }
+      ]
+  fragBullet: {
+        type: BulletType
+        speed: 0
+        lifetime: 28
+        collides: false
+        hittable: false
+        absorbable: false
+        reflectable: false
+        keepVelocity: false
+        despawnHit: true
+        despawnEffect: none
+        hitEffect: none
+        hitShake: 36
+        splashDamage: 20000
+        splashDamageRadius: 480
+        splashDamagePierce: true
+        buildingDamageMultiplier: 1
+        status: burning
+        statusDuration: 400
+        incendAmount: 26
+        incendSpread: 440
+        incendChance: 0.9
+        fragOnHit: false
+        fragOnDespawn: true
+        fragBullets: 1
+        fragRandomSpread: 0
+        fragOffsetMin: 0
+        fragOffsetMax: 0
+        fragBullet: {
+          type: BulletType
+          speed: 0
+          lifetime: 34
+          collides: false
+          hittable: false
+          absorbable: false
+          reflectable: false
+          keepVelocity: false
+          despawnHit: true
+          despawnEffect: none
+          hitEffect: none
+          hitShake: 32
+          splashDamage: 14000
+          splashDamageRadius: 760
+          splashDamagePierce: true
+          buildingDamageMultiplier: 0.9
+          status: burning
+          statusDuration: 380
+          incendAmount: 30
+          incendSpread: 700
+          incendChance: 0.8
+          fragOnHit: false
+          fragOnDespawn: true
+          fragBullets: 1
+          fragRandomSpread: 0
+          fragOffsetMin: 0
+          fragOffsetMax: 0
+          fragBullet: {
+            type: BulletType
+            speed: 0
+            lifetime: 35
+            collides: false
+            hittable: false
+            absorbable: false
+            reflectable: false
+            keepVelocity: false
+            despawnHit: true
+            despawnEffect: none
+            hitEffect: none
+            hitShake: 28
+            splashDamage: 9000
+            splashDamageRadius: 1060
+            splashDamagePierce: true
+            buildingDamageMultiplier: 0.8
+            status: burning
+            statusDuration: 360
+            incendAmount: 34
+            incendSpread: 980
+            incendChance: 0.7
+            fragOnHit: false
+            fragOnDespawn: true
+            fragBullets: 1
+            fragRandomSpread: 0
+            fragOffsetMin: 0
+            fragOffsetMax: 0
+            fragBullet: {
+              type: BulletType
+              speed: 0
+              lifetime: 38
+              collides: false
+              hittable: false
+              absorbable: false
+              reflectable: false
+              keepVelocity: false
+              despawnHit: true
+              despawnEffect: none
+              hitEffect: none
+              hitShake: 24
+              splashDamage: 5500
+              splashDamageRadius: 1380
+              splashDamagePierce: true
+              buildingDamageMultiplier: 0.7
+              status: burning
+              statusDuration: 340
+              incendAmount: 36
+              incendSpread: 1300
+              incendChance: 0.6
+              fragOnHit: false
+              fragOnDespawn: true
+              fragBullets: 1
+              fragRandomSpread: 0
+              fragOffsetMin: 0
+              fragOffsetMax: 0
+              fragBullet: {
+                type: BulletType
+                speed: 0
+                lifetime: 38
+                collides: false
+                hittable: false
+                absorbable: false
+                reflectable: false
+                keepVelocity: false
+                despawnHit: true
+                despawnEffect: none
+                hitEffect: none
+                hitShake: 30
+                splashDamage: 3200
+                splashDamageRadius: 1700
+                splashDamagePierce: true
+                buildingDamageMultiplier: 0.6
+                status: burning
+                statusDuration: 300
+                incendAmount: 40
+                incendSpread: 1600
+                incendChance: 0.5
+              }
+            }
+          }
+    }
+      }
+    }
+  }
+  {
+    controllable: false
+    shootOnDeath: true
+    alternate: false
+    shootCone: 360
+    mirror: false
+    display: false
+    reload: 1
+    shootSound: none
+    x: 0
+    y: 0
+    bullet: {
+      type: BulletType
+      speed: 0
+      lifetime: 0
+      collides: false
+      hittable: false
+      absorbable: false
+      reflectable: false
+      keepVelocity: false
+      despawnHit: true
+      hitEffect: none
+      despawnEffect: none
+      smokeEffect: none
+      shootEffect: [
+        {
+          type: WaveEffect
+          clip: 4000
+          lifetime: 14
+          sizeFrom: 0
+          sizeTo: 240
+          strokeFrom: 34
+          strokeTo: 34
+          colorFrom: ffd27ae0
+          colorTo: ff9a3ca0
+          interp: linear
+        }
+        {
+          type: WaveEffect
+          clip: 4000
+          lifetime: 173
+          sizeFrom: 240
+          sizeTo: 1700
+          strokeFrom: 34
+          strokeTo: 12
+          colorFrom: ffd27ad0
+          colorTo: ff9a3c60
+          interp: linear
+        }
+        {
+          type: WaveEffect
+          clip: 4000
+          lifetime: 173
+          sizeFrom: 240
+          sizeTo: 1700
+          strokeFrom: 12
+          strokeTo: 4
+          colorFrom: fff1c970
+          colorTo: ffffff30
+          interp: linear
+        }
+        {
+          type: WaveEffect
+          clip: 4000
+          startDelay: 14
+          lifetime: 190
+          sizeFrom: 150
+          sizeTo: 1560
+          strokeFrom: 20
+          strokeTo: 6
+          colorFrom: ff4a1f90
+          colorTo: b3261a30
+          interp: linear
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 112
+          particles: 1
+          length: 0
+          sizeFrom: 48
+          sizeTo: 240
+          sizeInterp: pow3Out
+          colorFrom: fff1c9ee
+          colorTo: ff9a3c00
+          layer: 100.6
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 154
+          particles: 1
+          length: 0
+          sizeFrom: 32
+          sizeTo: 190
+          sizeInterp: pow3Out
+          colorFrom: ffd27ac0
+          colorTo: ff4a1f00
+          layer: 100.5
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 224
+          particles: 1
+          length: 0
+          sizeFrom: 48
+          sizeTo: 270
+          sizeInterp: pow3Out
+          colorFrom: ff9a3cb0
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          startDelay: 34
+          region: circle-shadow
+          lifetime: 308
+          particles: 1
+          length: 0
+          sizeFrom: 100
+          sizeTo: 320
+          sizeInterp: pow3Out
+          colorFrom: b3261a80
+          colorTo: 4a403c00
+          layer: 100.3
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 130
+          particles: 14
+          baseLength: 0
+          length: 240
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: ff9a3c48
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          startDelay: 28
+          region: circle-shadow
+          lifetime: 130
+          particles: 18
+          baseLength: 240
+          length: 240
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: ff9a3c02
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          startDelay: 62
+          region: circle-shadow
+          lifetime: 100
+          particles: 22
+          baseLength: 480
+          length: 280
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: ff9a3c02
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 150
+          particles: 26
+          baseLength: 760
+          length: 300
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: ff9a3c03
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 200
+          particles: 30
+          baseLength: 1060
+          length: 320
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: ff9a3c05
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 250
+          particles: 34
+          baseLength: 1380
+          length: 320
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: ff9a3c05
+          colorTo: b3261a00
+          layer: 100.4
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          line: true
+          lifetime: 84
+          particles: 120
+          baseLength: 20
+          length: 760
+          cone: 360
+          lenFrom: 26
+          lenTo: 0
+          strokeFrom: 3
+          strokeTo: 0.6
+          colorFrom: fff1c9
+          colorTo: ff4a1f00
+          interp: pow3Out
+          layer: 110
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          followParent: false
+          length: 0
+          lifetime: 112
+          particles: 1
+          cone: 0
+          region: azimut-shockwave
+          sizeFrom: 30
+          sizeTo: 900
+          colorFrom: ffffff
+          colorTo: ff9a3c00
+          baseRotation: 180
+          interp: pow3Out
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          followParent: false
+          startDelay: 17
+          length: 0
+          lifetime: 168
+          particles: 1
+          cone: 0
+          region: azimut-shockwave
+          sizeFrom: 30
+          sizeTo: 1300
+          colorFrom: ff4a1f90
+          colorTo: b3261a00
+          baseRotation: 180
+          interp: pow3Out
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          followParent: false
+          startDelay: 42
+          length: 0
+          lifetime: 238
+          particles: 1
+          cone: 0
+          region: azimut-shockwave
+          sizeFrom: 30
+          sizeTo: 1700
+          colorFrom: ffffff50
+          colorTo: ffffff00
+          baseRotation: 180
+          interp: pow3Out
+        }
+      ]
+    }
+  }
+  {
+    controllable: false
+    shootOnDeath: true
+    alternate: false
+    shootCone: 360
+    mirror: false
+    display: false
+    reload: 1
+    shootSound: none
+    x: 0
+    y: 0
+    bullet: {
+      type: BulletType
+      speed: 0
+      lifetime: 0
+      collides: false
+      hittable: false
+      absorbable: false
+      reflectable: false
+      keepVelocity: false
+      despawnHit: true
+      hitEffect: none
+      despawnEffect: none
+      smokeEffect: none
+      shootEffect: [
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 150
+          particles: 22
+          baseLength: 0
+          length: 160
+          cone: 360
+          sizeFrom: 60
+          sizeTo: 190
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 4a403cc0
+          colorTo: 4a403c00
+          layer: 91
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 620
+          particles: 20
+          baseLength: 0
+          length: 220
+          cone: 360
+          sizeFrom: 70
+          sizeTo: 230
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 5b524ea0
+          colorTo: 5b524e00
+          layer: 91
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 490
+          particles: 18
+          baseLength: 0
+          length: 260
+          cone: 360
+          sizeFrom: 80
+          sizeTo: 260
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c05
+          colorTo: 8c817c00
+          layer: 91.1
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 540
+          particles: 26
+          baseLength: 80
+          length: 520
+          cone: 360
+          sizeFrom: 70
+          sizeTo: 210
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c05
+          colorTo: 8c817c00
+          layer: 91.2
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 645
+          particles: 24
+          baseLength: 120
+          length: 640
+          cone: 360
+          sizeFrom: 80
+          sizeTo: 240
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 9a8f89a0
+          colorTo: 9a8f8900
+          layer: 91.2
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 900
+          particles: 22
+          baseLength: 150
+          length: 760
+          cone: 360
+          sizeFrom: 90
+          sizeTo: 270
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c04
+          colorTo: 8c817c00
+          layer: 91.2
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 310
+          particles: 48
+          baseLength: 760
+          length: 450
+          cone: 360
+          sizeFrom: 40
+          sizeTo: 110
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c70
+          colorTo: 8c817c00
+          layer: 90.9
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 360
+          particles: 56
+          baseLength: 1060
+          length: 480
+          cone: 360
+          sizeFrom: 40
+          sizeTo: 110
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c04
+          colorTo: 8c817c00
+          layer: 90.9
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 90
+          particles: 70
+          baseLength: 1380
+          length: 520
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c05
+          colorTo: 8c817c00
+          layer: 90.9
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 420
+          particles: 120
+          baseLength: 300
+          length: 1100
+          cone: 360
+          sizeFrom: 40
+          sizeTo: 110
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 8c817c70
+          colorTo: 8c817c00
+          layer: 90.9
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          startDelay: 5
+          region: circle-shadow
+          lifetime: 480
+          particles: 120
+          baseLength: 500
+          length: 1000
+          cone: 360
+          sizeFrom: 50
+          sizeTo: 130
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 6a615ca0
+          colorTo: 6a615c00
+          layer: 90.9
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          lifetime: 120
+          particles: 200
+          baseLength: 40
+          length: 1300
+          cone: 360
+          sizeFrom: 8
+          sizeTo: 0
+          interp: pow5Out
+          colorFrom: d9c3a8aa
+          colorTo: 8c817c00
+          layer: 91
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 1500
+          particles: 16
+          baseLength: 120
+          length: 380
+          cone: 360
+          sizeFrom: 100
+          sizeTo: 200
+          interp: pow3Out
+          sizeInterp: pow2Out
+          colorFrom: 1b141270
+          colorTo: 1b141200
+          layer: 90.5
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          region: circle-shadow
+          lifetime: 840
+          particles: 14
+          baseLength: 100
+          length: 320
+          cone: 360
+          sizeFrom: 80
+          sizeTo: 130
+          interp: pow3Out
+          colorFrom: ff4a1f60
+          colorTo: b3261a00
+          layer: 90.6
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          lifetime: 520
+          particles: 160
+          baseLength: 30
+          length: 1100
+          cone: 360
+          sizeFrom: 3
+          sizeTo: 0
+          interp: pow3Out
+          sizeInterp: pow2In
+          colorFrom: 7a6f6aaa
+          colorTo: 7a6f6a00
+          layer: 91.2
+        }
+        {
+          type: ParticleEffect
+          clip: 4000
+          startDelay: 30
+          lifetime: 620
+          particles: 110
+          baseLength: 30
+          length: 800
+          cone: 360
+          sizeFrom: 2.4
+          sizeTo: 0
+          interp: pow3Out
+          sizeInterp: pow2In
+          colorFrom: 4a403c99
+          colorTo: 4a403c00
+          layer: 91.2
+        }
+      ]
+    }
+  }
+  {
+    controllable: false
+    shootOnDeath: true
+    alternate: false
+    shootCone: 360
+    mirror: false
+    display: false
+    reload: 1
+    shootSound: none
+    x: 0
+    y: 0
+    bullet: {
+      type: BulletType
+      speed: 0
+      lifetime: 0
+      collides: false
+      hittable: false
+      absorbable: false
+      reflectable: false
+      keepVelocity: false
+      despawnHit: true
+      hitEffect: none
+      despawnEffect: none
+      smokeEffect: none
+      spawnBullets: [
+        {
+          type: BulletType
+          lifetime: 0
+          speed: 0
+          collides: false
+          hittable: false
+          absorbable: false
+          reflectable: false
+          keepVelocity: false
+          despawnHit: true
+          despawnEffect: none
+          hitEffect: none
+          fragOnHit: false
+          fragOnDespawn: true
+          fragBullets: 60
+          fragVelocityMin: 0.5
+          fragVelocityMax: 1.2
+          fragOffsetMin: 0
+          fragOffsetMax: 0
+          fragBullet: {
+            type: BulletType
+            lifetime: 150
+            speed: 9.5
+            drag: 0.032
+            collides: false
+            hittable: false
+            absorbable: false
+            reflectable: false
+            keepVelocity: false
+            lifeScaleRandMin: 0.6
+            lifeScaleRandMax: 1.1
+            velocityScaleRandMin: 0.5
+            velocityScaleRandMax: 1.1
+            despawnHit: true
+            despawnEffect: none
+            splashDamage: 520
+            splashDamageRadius: 40
+            status: burning
+            statusDuration: 180
+            incendAmount: 2
+            incendSpread: 24
+            incendChance: 0.5
+            trailInterval: 3
+            trailEffect: {
+              type: MultiEffect
+              effects: [
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 70
+                  particles: 1
+                  length: 0
+                  baseLength: 1
+                  sizeFrom: 3
+                  sizeTo: 9
+                  colorFrom: 8c817c90
+                  colorTo: 8c817c00
+                  layer: 90.9
+                  clip: 64
+                }
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 34
+                  particles: 1
+                  length: 0
+                  sizeFrom: 6
+                  sizeTo: 0
+                  colorFrom: ffb347a0
+                  colorTo: ff4a1f00
+                  layer: 100.5
+                  clip: 64
+                }
+              ]
+            }
+            parts: [
+              {
+                type: RegionPart
+                outline: false
+                layer: 110
+                name: circle-shadow
+                color: ffb347a0
+                blending: additive
+                progress: life
+                xScl: 0.09
+                yScl: 0.09
+                growX: -0.09
+                growY: -0.09
+              }
+              {
+                type: RegionPart
+                outline: false
+                layer: 110
+                name: circle
+                color: fff1c9a0
+                blending: additive
+                progress: life
+                xScl: 0.05
+                yScl: 0.05
+                growX: -0.05
+                growY: -0.05
+              }
+            ]
+            hitEffect: {
+              type: MultiEffect
+              lifetime: 110
+              effects: [
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 42
+                  particles: 1
+                  length: 0
+                  sizeFrom: 10
+                  sizeTo: 30
+                  sizeInterp: pow3Out
+                  colorFrom: ffb347a0
+                  colorTo: ff4a1f00
+                  layer: 100.5
+                }
+                {
+                  type: ParticleEffect
+                  line: true
+                  lifetime: 36
+                  particles: 6
+                  baseLength: 2
+                  length: 40
+                  cone: 360
+                  lenFrom: 6
+                  lenTo: 0
+                  strokeFrom: 1.2
+                  strokeTo: 0.4
+                  colorFrom: ffd27a
+                  colorTo: ff4a1f00
+                  interp: pow3Out
+                }
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 60
+                  particles: 1
+                  length: 0
+                  sizeFrom: 10
+                  sizeTo: 24
+                  colorFrom: 8c817c50
+                  colorTo: 8c817c00
+                  layer: 90.9
+                }
+              ]
+            }
+          }
+        }
+        {
+          type: BulletType
+          lifetime: 0
+          speed: 0
+          collides: false
+          hittable: false
+          absorbable: false
+          reflectable: false
+          keepVelocity: false
+          despawnHit: true
+          despawnEffect: none
+          hitEffect: none
+          fragOnHit: false
+          fragOnDespawn: true
+          fragBullets: 12
+          fragVelocityMin: 0.6
+          fragVelocityMax: 1.2
+          fragOffsetMin: 0
+          fragOffsetMax: 0
+          fragBullet: {
+            type: BulletType
+            lifetime: 190
+            speed: 7
+            drag: 0.022
+            collides: false
+            hittable: false
+            absorbable: false
+            reflectable: false
+            keepVelocity: false
+            lifeScaleRandMin: 0.7
+            lifeScaleRandMax: 1.1
+            despawnHit: true
+            despawnEffect: none
+            hitShake: 5
+            splashDamage: 1500
+            splashDamageRadius: 75
+            status: burning
+            statusDuration: 240
+            incendAmount: 4
+            incendSpread: 50
+            incendChance: 0.7
+            trailInterval: 2
+            trailEffect: {
+              type: MultiEffect
+              effects: [
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 90
+                  particles: 1
+                  length: 0
+                  baseLength: 1
+                  sizeFrom: 5
+                  sizeTo: 14
+                  colorFrom: 6a615ca0
+                  colorTo: 6a615c00
+                  layer: 90.9
+                  clip: 64
+                }
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 40
+                  particles: 1
+                  length: 0
+                  sizeFrom: 10
+                  sizeTo: 0
+                  colorFrom: ff9a3ca0
+                  colorTo: b3261a00
+                  layer: 100.5
+                  clip: 64
+                }
+              ]
+            }
+            parts: [
+              {
+                type: RegionPart
+                outline: false
+                layer: 110
+                name: circle-shadow
+                color: ff9a3ca0
+                blending: additive
+                progress: life
+                xScl: 0.16
+                yScl: 0.16
+                growX: -0.16
+                growY: -0.16
+              }
+              {
+                type: RegionPart
+                outline: false
+                layer: 110
+                name: circle
+                color: ffd27aa0
+                blending: additive
+                progress: life
+                xScl: 0.09
+                yScl: 0.09
+                growX: -0.09
+                growY: -0.09
+              }
+            ]
+            hitEffect: {
+              type: MultiEffect
+              lifetime: 170
+              effects: [
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 70
+                  particles: 1
+                  length: 0
+                  sizeFrom: 12
+                  sizeTo: 60
+                  sizeInterp: pow3Out
+                  colorFrom: fff1c9d0
+                  colorTo: ff9a3c00
+                  layer: 100.6
+                }
+                {
+                  type: WaveEffect
+                  lifetime: 42
+                  sizeFrom: 6
+                  sizeTo: 80
+                  strokeFrom: 4
+                  strokeTo: 0
+                  colorFrom: ffd27aaa
+                  colorTo: ffd27a00
+                  interp: pow3Out
+                }
+                {
+                  type: ParticleEffect
+                  line: true
+                  lifetime: 48
+                  particles: 12
+                  baseLength: 4
+                  length: 90
+                  cone: 360
+                  lenFrom: 9
+                  lenTo: 0
+                  strokeFrom: 1.6
+                  strokeTo: 0.4
+                  colorFrom: ffd27a
+                  colorTo: ff4a1f00
+                  interp: pow3Out
+                }
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 120
+                  particles: 3
+                  baseLength: 8
+                  length: 24
+                  cone: 360
+                  sizeFrom: 14
+                  sizeTo: 36
+                  interp: pow3Out
+                  sizeInterp: pow2Out
+                  colorFrom: 6a615c70
+                  colorTo: 6a615c00
+                  layer: 90.9
+                }
+              ]
+            }
+          }
+        }
+        {
+          type: BulletType
+          lifetime: 0
+          speed: 0
+          collides: false
+          hittable: false
+          absorbable: false
+          reflectable: false
+          keepVelocity: false
+          despawnHit: true
+          despawnEffect: none
+          hitEffect: none
+          fragOnHit: false
+          fragOnDespawn: true
+          fragBullets: 70
+          fragVelocityMin: 0.4
+          fragVelocityMax: 1.2
+          fragOffsetMin: 0
+          fragOffsetMax: 0
+          fragBullet: {
+            type: BulletType
+            lifetime: 260
+            speed: 5.5
+            drag: 0.028
+            collides: false
+            hittable: false
+            absorbable: false
+            reflectable: false
+            keepVelocity: false
+            lifeScaleRandMin: 0.6
+            lifeScaleRandMax: 1.1
+            velocityScaleRandMin: 0.4
+            velocityScaleRandMax: 1.1
+            despawnEffect: none
+            hitEffect: none
+            weaveScale: 12
+            weaveMag: 2.6
+            trailInterval: 4
+            trailEffect: {
+              type: ParticleEffect
+              region: circle-shadow
+              lifetime: 90
+              particles: 1
+              length: 0
+              baseLength: 1
+              sizeFrom: 4
+              sizeTo: 14
+              colorFrom: 8c817c50
+              colorTo: 8c817c00
+              layer: 90.9
+              clip: 64
+            }
+            parts: [
+              {
+                type: RegionPart
+                outline: false
+                layer: 91.3
+                name: circle-shadow
+                color: 6a615c99
+                colorTo: 6a615c00
+                progress: life
+                xScl: 0.08
+                yScl: 0.08
+                growX: 0.24
+                growY: 0.24
+              }
+            ]
+          }
+        }
+        {
+          type: BulletType
+          lifetime: 0
+          speed: 0
+          collides: false
+          hittable: false
+          absorbable: false
+          reflectable: false
+          keepVelocity: false
+          despawnHit: true
+          despawnEffect: none
+          hitEffect: none
+          fragOnHit: false
+          fragOnDespawn: true
+          fragBullets: 70
+          fragVelocityMin: 0.4
+          fragVelocityMax: 1.2
+          fragOffsetMin: 0
+          fragOffsetMax: 0
+          fragBullet: {
+            type: BulletType
+            lifetime: 200
+            speed: 6.5
+            drag: 0.035
+            collides: false
+            hittable: false
+            absorbable: false
+            reflectable: false
+            keepVelocity: false
+            lifeScaleRandMin: 0.6
+            lifeScaleRandMax: 1.1
+            velocityScaleRandMin: 0.4
+            velocityScaleRandMax: 1.1
+            despawnEffect: none
+            hitEffect: none
+            weaveScale: 15
+            weaveMag: 2.2
+            trailInterval: 3
+            trailEffect: {
+              type: MultiEffect
+              effects: [
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 30
+                  particles: 1
+                  length: 0
+                  sizeFrom: 5
+                  sizeTo: 0
+                  colorFrom: ffb347a0
+                  colorTo: ff4a1f00
+                  layer: 100.5
+                  clip: 64
+                }
+                {
+                  type: ParticleEffect
+                  region: circle-shadow
+                  lifetime: 60
+                  particles: 1
+                  length: 0
+                  baseLength: 1
+                  sizeFrom: 2
+                  sizeTo: 8
+                  colorFrom: 8c817c60
+                  colorTo: 8c817c00
+                  layer: 90.9
+                  clip: 64
+                }
+              ]
+            }
+            parts: [
+              {
+                type: RegionPart
+                outline: false
+                layer: 110
+                name: circle-shadow
+                color: ffb347b0
+                blending: additive
+                progress: life
+                xScl: 0.07
+                yScl: 0.07
+                growX: -0.07
+                growY: -0.07
+              }
+              {
+                type: RegionPart
+                outline: false
+                layer: 110
+                name: circle
+                color: fff1c9b0
+                blending: additive
+                progress: life
+                xScl: 0.04
+                yScl: 0.04
+                growX: -0.04
+                growY: -0.04
+          }
+        ]
+      }
+     }
+        {
+          type: BulletType
+          lifetime: 0
+          speed: 0
+          collides: false
+          hittable: false
+          absorbable: false
+          reflectable: false
+          keepVelocity: false
+          despawnHit: true
+          despawnEffect: none
+          hitEffect: none
+          fragOnHit: false
+          fragOnDespawn: true
+          fragBullets: 90
+          fragVelocityMin: 0.4
+          fragVelocityMax: 1.2
+          fragOffsetMin: 0
+          fragOffsetMax: 0
+          fragBullet: {
+            type: BulletType
+            lifetime: 420
+            speed: 2.4
+            drag: 0.02
+            collides: false
+            hittable: false
+            absorbable: false
+            reflectable: false
+            keepVelocity: false
+            lifeScaleRandMin: 0.6
+            lifeScaleRandMax: 1.2
+            velocityScaleRandMin: 0.4
+            velocityScaleRandMax: 1.2
+            despawnEffect: none
+            hitEffect: none
+            weaveScale: 9
+            weaveMag: 1.6
+            trailInterval: 6
+            trailEffect: {
+              type: ParticleEffect
+              lifetime: 60
+              particles: 1
+              length: 0
+              sizeFrom: 1.4
+              sizeTo: 0
+              colorFrom: 6a615c80
+              colorTo: 6a615c00
+              layer: 91.2
+              clip: 64
+            }
+            parts: [
+              {
+                type: RegionPart
+                outline: false
+                layer: 91.2
+                name: circle
+                color: 4a403cc0
+                colorTo: 4a403c00
+                progress: life
+                xScl: 0.03
+                yScl: 0.03
+              }
+            ]
+         }
+        }
+      ]
+    }
+  }
+  {
+    controllable: false
+    shootOnDeath: true
+    alternate: false
+    shootCone: 360
+    mirror: false
+    display: false
+    reload: 1
+    shootSound: none
+    x: 0
+    y: 0
+    bullet: {
+      type: BulletType
+      speed: 0
+      lifetime: 900
+      collides: false
+      hittable: false
+      absorbable: false
+      reflectable: false
+      keepVelocity: false
+      despawnEffect: none
+      hitEffect: none
+      smokeEffect: none
+      shootEffect: none
+      bulletInterval: 4
+      intervalBullets: 3
+      intervalDelay: 50
+      intervalRandomSpread: 360
+      intervalBullet: {
+        type: BulletType
+        speed: 8
+        lifetime: 60
+        lifeScaleRandMin: 0.2
+        lifeScaleRandMax: 1
+        velocityScaleRandMin: 0.5
+        velocityScaleRandMax: 1
+        collides: false
+        hittable: false
+        absorbable: false
+        reflectable: false
+        keepVelocity: false
+        despawnHit: true
+        despawnEffect: none
+        splashDamage: 170
+        splashDamageRadius: 52
+        status: burning
+        statusDuration: 200
+        incendAmount: 1
+        incendSpread: 20
+        incendChance: 0.25
+        hitEffect: {
+          type: MultiEffect
+          lifetime: 120
+          effects: [
+            {
+              type: WaveEffect
+              lifetime: 34
+              sizeFrom: 4
+              sizeTo: 46
+              strokeFrom: 2.2
+              strokeTo: 0
+              colorFrom: ff9a3c99
+              colorTo: ff9a3c00
+              interp: pow3Out
+            }
+            {
+              type: ParticleEffect
+              line: true
+              lifetime: 40
+              particles: 4
+              baseLength: 2
+              length: 44
+              cone: 360
+              lenFrom: 5
+              lenTo: 0
+              strokeFrom: 1
+              strokeTo: 0.4
+              colorFrom: ffd27a
+              colorTo: ff4a1f00
+              interp: pow3Out
+            }
+       {
+              type: ParticleEffect
+              region: circle-shadow
+              lifetime: 90
+              particles: 1
+              length: 0
+              sizeFrom: 10
+              sizeTo: 26
+              colorFrom: 8c817c40
+              colorTo: 8c817c00
+              layer: 90.9
+      }
+          ]
+        }
+      }
+    }
+  }
+]

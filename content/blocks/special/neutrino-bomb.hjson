@@ -1,0 +1,19 @@
+type: wall
+health: 8000
+armor: 15
+absorbLasers: false
+size: 3
+category: effect
+destroyBullet:{
+        type: BulletType
+        spawnUnit: neutrino-bomb-unit
+        keepVelocity: false
+        collidesAir: false
+        speed: 0
+}
+requirements: [
+  cobalt/4000
+  octine/2500
+  zinc/2250
+  caterium/6500
+]
