@@ -1,0 +1,12 @@
+type: wall
+health: 8000
+armor: 15
+absorbLasers: false
+size: 3
+category: effect
+requirements: [
+  cobalt/150
+  octine/400
+  zinc/200
+  caterium/115
+]
