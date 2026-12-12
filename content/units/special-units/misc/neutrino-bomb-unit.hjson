@@ -408,6 +408,114 @@ weapons: [
       smokeEffect: none
       shootEffect: [
         {
+          type: SoundEffect
+          minPitch: 0.6
+          maxPitch: 0.7
+          effect: none
+          sound: explosionReactor
+          minVolume: 2
+          maxVolume: 2.2
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.8
+          maxPitch: 0.9
+          effect: none
+          sound: explosionReactorNeoplasm
+          minVolume: 1.7
+          maxVolume: 1.9
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.3
+          maxPitch: 0.35
+          effect: none
+          sound: explosionCluster
+          minVolume: 1.2
+          maxVolume: 1.4
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.1
+          maxPitch: 0.15
+          effect: none
+          sound: explosionCluster
+          minVolume: 1.2
+          maxVolume: 1.4
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.05
+          maxPitch: 0.1
+          effect: none
+          sound: explosionTitan
+          minVolume: 1.8
+          maxVolume: 1.9
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.2
+          maxPitch: 0.3
+          effect: none
+          sound: explosionTitan
+          minVolume: 1.3
+          maxVolume: 1.4
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.25
+          maxPitch: 0.35
+          effect: none
+          sound: shootElectrified2
+          minVolume: 1.1
+          maxVolume: 1.3
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.3
+          maxPitch: 0.4
+          effect: none
+          sound: shootPlasmaLaser
+          minVolume: 1.4
+          maxVolume: 1.5
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.4
+          maxPitch: 0.45
+          effect: none
+          sound: explosionHollow
+          minVolume: 1.4
+          maxVolume: 1.8
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.1
+          maxPitch: 0.25
+          effect: none
+          sound: explosionHollow
+          minVolume: 2.2
+          maxVolume: 2.3
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.9
+          maxPitch: 0.95
+          effect: none
+          sound: loopSmelter
+          minVolume: 1.6
+          maxVolume: 1.8
+        }
+        {
+          type: SoundEffect
+          minPitch: 0.1
+          maxPitch: 0.2
+          effect: none
+          sound: shootArtilleryMini
+          minVolume: 1.2
+          maxVolume: 1.4
+        }
+        {
           type: WaveEffect
           clip: 4000
           lifetime: 14
