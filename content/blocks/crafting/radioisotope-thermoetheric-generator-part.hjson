@@ -10,9 +10,9 @@ research: {
   parent: "radioisotope-thermoetheric-generator-base"
   planet: gelion
     "requirements": [
-  venerium/50
-  platinum/60
-  geliarin/35
+  venerium/40
+  platinum/55
+  geliarin/15
 ]
 objectives: [
     {

@@ -9,9 +9,9 @@ research: {
   parent: "isobutane-burner"
   planet: gelion
     "requirements": [
-  venerium/60
-  platinum/45
-  geliarin/30
+  venerium/50
+  platinum/35
+  geliarin/10
 ]
 objectives: [
     {
