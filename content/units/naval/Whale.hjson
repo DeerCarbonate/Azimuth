@@ -427,8 +427,8 @@ weapons: [
     name: Whale-weapon
     alternate: false
     layerOffset: -0.001
-	   rotateSpeed: 0.6
-    rotationLimit: 210
+	   rotateSpeed: 1.5
+    rotationLimit: 270
     rotate: true
     shootY: 2.5
     x: 10.2
@@ -437,7 +437,7 @@ weapons: [
     velocityRnd: 0.3
     ignoreRotation: true
     inaccuracy: 6
-	baseRotation: -15
+	  baseRotation: -15
     shoot: {
       type: ShootSpread
       shotDelay: 2.3

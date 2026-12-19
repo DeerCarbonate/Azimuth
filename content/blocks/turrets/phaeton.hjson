@@ -1,0 +1,244 @@
+type: ItemTurret
+size: 4
+outlineColor: 0c0c12
+health: 3550
+ammoPerShot: 10
+maxAmmo: 30
+alwaysUnlocked: false
+squareSprite: false
+consumes: {
+    power: 2
+}
+shoot: {
+    firstShotDelay: 50
+    shotDelay: 95
+    shots: 1
+}
+coolant: {
+  type: ConsumeLiquid
+  liquid: swartzite
+  amount: 0.0500
+}
+research: {
+  parent: priority
+  planet: gelion
+    requirements: [
+	  cobalt/120
+	  compound/65
+	  caterium/95
+	  geliarin/150
+]
+objectives: [
+    {
+type: SectorComplete
+preset: fourteen
+    }
+  ]
+}
+shootCone: 9
+recoil: 2
+shootY: 7
+reload: 650
+range: 500
+targetAir: true
+targetGround: true
+moveWhileCharging: true
+warmupMaintainTime: 60
+rotateSpeed: 0.9
+shootSound: none
+hasLiquids: false
+requirements: [
+  cobalt/90,
+  venerium/120
+  platinum/85
+  geliarin/10
+]
+ammoTypes: {
+  packed-cesium: {
+        type: BulletType
+        spawnUnit: saw-blade-big
+        keepVelocity: false
+        collidesAir: false
+        speed: 0
+        smokeEffect: [{
+        type: ParticleEffect
+        colorFrom: 828587
+        colorTo: 32333900
+        particles: 2
+        cone: 20
+        lifetime: 55
+        length: 13
+        sizeFrom: 0.6
+        sizeTo: 3.8
+    }
+        ]
+  }
+}
+category: turret
+cooldownTime: 160
+
+drawer: {
+  type: DrawTurret
+  basePrefix: azimut-
+  iconOverride: [
+    -icon
+  ]
+  parts: [
+    {
+      type: RegionPart
+      suffix: -blade
+      mirror: true
+      heatColor: ff4500
+      layerOffset: -0.02
+      moves: [
+        {
+          progress: {
+            type: charge
+            ops: [
+              {
+                op: curve
+                interp: pow2Out
+              }
+              {
+                op: mul
+                other: {
+                  type: heat
+                  ops: [
+                    {
+                      op: curve
+                      interp: smooth
+                    }
+                    {
+                      op: inv
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+          x: 1
+          y: 1.4
+          rot: -6
+        }
+        {
+          progress: {
+            type: heat
+            op: curve
+            interp: smooth
+          }
+          x: 0.5
+          y: -4.5
+          rot: -7
+        }
+      ]
+    }
+    {
+      type: RegionPart
+      suffix: -bottom
+      mirror: false
+      layerOffset: -0.03
+      x: 0
+      y: 0
+    }
+        {
+      type: RegionPart
+      suffix: -plasma
+      mirror: false
+      outline: false
+      blending: additive
+      layerOffset: 0.01
+      x: 0
+      y: 0
+      xScl: 0.85
+      yScl: 0.85
+      growX: 0.15
+      growY: 0.15
+      color: ffffff00
+      colorTo: ffffffff
+      progress: {
+        type: warmup
+        ops: [
+          {
+            op: mul
+            other: {
+              type: heat
+              ops: [
+                {
+                  op: mul
+                  amount: 0.7
+                }
+                {
+                  op: inv
+                }
+              ]
+            }
+          }
+        ]
+      }
+      moves: [
+        {
+          progress: {
+            type: time
+            op: loop
+            time: 300
+          }
+          rot: 360
+        }
+        {
+          progress: warmup
+          rot: 90
+        }
+      ]
+    }
+    {
+      type: RegionPart
+      suffix: -plasma2
+      mirror: false
+      outline: false
+      blending: additive
+      layerOffset: -0.0145
+      x: 0
+      y: 0
+      xScl: 0.85
+      yScl: 0.85
+      growX: 0.15
+      growY: 0.15
+      color: ffffff00
+      colorTo: ffffffff
+      progress: {
+        type: warmup
+        ops: [
+          {
+            op: mul
+            other: {
+              type: heat
+              ops: [
+                {
+                  op: mul
+                  amount: 0.7
+                }
+                {
+                  op: inv
+                }
+              ]
+            }
+          }
+        ]
+      }
+      moves: [
+        {
+          progress: {
+            type: time
+            op: loop
+            time: 200
+          }
+          rot: -360
+        }
+        {
+          progress: warmup
+          rot: -90
+        }
+      ]
+    }
+  ]
+}

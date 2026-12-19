@@ -50,7 +50,7 @@ abilities: [
     damage: 5
     reload: 15
     range: 18
-	color: fff4a3
+	color: 000000
 	status: burning
 	statusDuration: 70
     x: 0
