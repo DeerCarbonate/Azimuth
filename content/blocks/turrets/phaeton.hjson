@@ -6,13 +6,15 @@ ammoPerShot: 10
 maxAmmo: 30
 alwaysUnlocked: false
 squareSprite: false
+loopSound: loopThoriumReactor
+loopSoundVolume: 0.9
 consumes: {
-    power: 2
+  power: 4.5
 }
 shoot: {
-    firstShotDelay: 50
-    shotDelay: 95
-    shots: 1
+  firstShotDelay: 50
+  shotDelay: 95
+  shots: 1
 }
 coolant: {
   type: ConsumeLiquid
@@ -22,22 +24,22 @@ coolant: {
 research: {
   parent: priority
   planet: gelion
-    requirements: [
-	  cobalt/120
-	  compound/65
-	  caterium/95
-	  geliarin/150
-]
-objectives: [
+  requirements: [
+    cobalt/120
+    compound/65
+    caterium/95
+    geliarin/150
+  ]
+  objectives: [
     {
-type: SectorComplete
-preset: fourteen
+      type: SectorComplete
+      preset: fourteen
     }
   ]
 }
 shootCone: 9
-recoil: 2
-shootY: 7
+recoil: 3.5
+shootY: 8.5
 reload: 650
 range: 500
 targetAir: true
@@ -48,35 +50,76 @@ rotateSpeed: 0.9
 shootSound: none
 hasLiquids: false
 requirements: [
-  cobalt/90,
-  venerium/120
-  platinum/85
-  geliarin/10
+  cobalt/120
+  compound/65
+  caterium/95
+  geliarin/150
 ]
 ammoTypes: {
   packed-cesium: {
-        type: BulletType
-        spawnUnit: saw-blade-big
-        keepVelocity: false
-        collidesAir: false
-        speed: 0
-        smokeEffect: [{
-        type: ParticleEffect
-        colorFrom: 828587
-        colorTo: 32333900
-        particles: 2
-        cone: 20
-        lifetime: 55
-        length: 13
-        sizeFrom: 0.6
-        sizeTo: 3.8
+    shootEffect: [
+    {
+      type: SoundEffect
+      minPitch: 0.6
+      maxPitch: 0.7
+      effect: none
+      sound: explosionSteamy
+      minVolume: 0.7
+      maxVolume: 0.8
     }
-        ]
+    {
+      type: SoundEffect
+      minPitch: 0.3
+      maxPitch: 0.4
+      effect: none
+      sound: shootPlasmaFleeting
+      minVolume: 0.4
+      maxVolume: 0.5
+    }
+    {
+      type: SoundEffect
+      minPitch: 1
+      maxPitch: 1.1
+      effect: none
+      sound: shootPlasmaLaser
+      minVolume: 0.8
+      maxVolume: 0.9
+    }
+    ]
+    type: BulletType
+    spawnUnit: saw-blade-big
+    keepVelocity: false
+    collidesAir: false
+    speed: 0
+    smokeEffect: [
+      {
+        type: ParticleEffect
+        colorFrom: 828580
+        colorTo: 32333900
+        particles: 4
+        cone: 23
+        lifetime: 45
+        length: 65
+        sizeFrom: 0.2
+        sizeTo: 3.8
+      }
+      {
+        type: ParticleEffect
+        colorFrom: 828580
+        colorTo: 32333900
+        particles: 4
+        cone: 23
+        lifetime: 45
+        length: 65
+        sizeFrom: 3
+        sizeTo: 0.2
+        sizeInterp: slope
+      }
+    ]
   }
 }
 category: turret
-cooldownTime: 160
-
+cooldownTime: 170
 drawer: {
   type: DrawTurret
   basePrefix: azimut-
@@ -89,7 +132,7 @@ drawer: {
       suffix: -blade
       mirror: true
       heatColor: ff4500
-      layerOffset: -0.02
+      layerOffset: -0.04
       moves: [
         {
           progress: {
@@ -140,19 +183,28 @@ drawer: {
       x: 0
       y: 0
     }
-        {
+    {
       type: RegionPart
-      suffix: -plasma
+      suffix: -ring
+      mirror: false
+      outline: false
+      layerOffset: 0.001
+      x: 0
+      y: 0
+    }
+    {
+      type: RegionPart
+      suffix: -plasma1
       mirror: false
       outline: false
       blending: additive
-      layerOffset: 0.01
+      layerOffset: -0.02
       x: 0
-      y: 0
-      xScl: 0.85
-      yScl: 0.85
-      growX: 0.15
-      growY: 0.15
+      y: -1.25
+      xScl: 0.6
+      yScl: 0.6
+      growX: 0.4
+      growY: 0.4
       color: ffffff00
       colorTo: ffffffff
       progress: {
@@ -168,6 +220,11 @@ drawer: {
                   amount: 0.7
                 }
                 {
+                  op: absin
+                  scl: 4
+                  mag: 0.15
+                }
+                {
                   op: inv
                 }
               ]
@@ -175,18 +232,35 @@ drawer: {
           }
         ]
       }
+      growProgress: {
+        type: warmup
+        op: curve
+        interp: pow3Out
+      }
       moves: [
         {
           progress: {
             type: time
             op: loop
-            time: 300
+            time: 120
           }
           rot: 360
         }
         {
-          progress: warmup
-          rot: 90
+          progress: {
+            type: warmup
+            op: curve
+            interp: smooth
+          }
+          rot: 720
+        }
+        {
+          progress: {
+            type: warmup
+            op: slope
+          }
+          gx: 0.12
+          gy: 0.12
         }
       ]
     }
@@ -196,13 +270,237 @@ drawer: {
       mirror: false
       outline: false
       blending: additive
-      layerOffset: -0.0145
+      layerOffset: -0.0195
       x: 0
-      y: 0
-      xScl: 0.85
-      yScl: 0.85
-      growX: 0.15
-      growY: 0.15
+      y: -1.25
+      xScl: 0.6
+      yScl: 0.6
+      growX: 0.4
+      growY: 0.4
+      color: ffffff00
+      colorTo: ffffffff
+      progress: {
+        type: warmup
+        ops: [
+          {
+            op: delay
+            amount: 0.25
+          }
+          {
+            op: clamp
+          }
+          {
+            op: mul
+            other: {
+              type: heat
+              ops: [
+                {
+                  op: mul
+                  amount: 0.7
+                }
+                {
+                  op: absin
+                  scl: 6
+                  mag: 0.15
+                }
+                {
+                  op: inv
+                }
+              ]
+            }
+          }
+        ]
+      }
+      growProgress: {
+        type: warmup
+        ops: [
+          {
+            op: delay
+            amount: 0.25
+          }
+          {
+            op: clamp
+          }
+          {
+            op: curve
+            interp: pow3Out
+          }
+        ]
+      }
+      moves: [
+        {
+          progress: {
+            type: time
+            op: loop
+            time: 90
+          }
+          rot: -360
+        }
+        {
+          progress: {
+            type: warmup
+            ops: [
+              {
+                op: delay
+                amount: 0.25
+              }
+              {
+                op: clamp
+              }
+              {
+                op: curve
+                interp: smooth
+              }
+            ]
+          }
+          rot: -720
+        }
+        {
+          progress: {
+            type: warmup
+            ops: [
+              {
+                op: delay
+                amount: 0.25
+              }
+              {
+                op: clamp
+              }
+              {
+                op: slope
+              }
+            ]
+          }
+          gx: 0.12
+          gy: 0.12
+        }
+      ]
+    }
+    {
+      type: RegionPart
+      suffix: -plasma3
+      mirror: false
+      outline: false
+      blending: additive
+      layerOffset: -0.019
+      x: 0
+      y: -1.25
+      xScl: 0.6
+      yScl: 0.6
+      growX: 0.4
+      growY: 0.4
+      color: ffffff00
+      colorTo: ffffffff
+      progress: {
+        type: warmup
+        ops: [
+          {
+            op: delay
+            amount: 0.5
+          }
+          {
+            op: clamp
+          }
+          {
+            op: mul
+            other: {
+              type: heat
+              ops: [
+                {
+                  op: mul
+                  amount: 0.7
+                }
+                {
+                  op: absin
+                  scl: 9
+                  mag: 0.15
+                }
+                {
+                  op: inv
+                }
+              ]
+            }
+          }
+        ]
+      }
+      growProgress: {
+        type: warmup
+        ops: [
+          {
+            op: delay
+            amount: 0.5
+          }
+          {
+            op: clamp
+          }
+          {
+            op: curve
+            interp: pow3Out
+          }
+        ]
+      }
+      moves: [
+        {
+          progress: {
+            type: time
+            op: loop
+            time: 60
+          }
+          rot: 360
+        }
+        {
+          progress: {
+            type: warmup
+            ops: [
+              {
+                op: delay
+                amount: 0.5
+              }
+              {
+                op: clamp
+              }
+              {
+                op: curve
+                interp: smooth
+              }
+            ]
+          }
+          rot: 1080
+        }
+        {
+          progress: {
+            type: warmup
+            ops: [
+              {
+                op: delay
+                amount: 0.5
+              }
+              {
+                op: clamp
+              }
+              {
+                op: slope
+              }
+            ]
+          }
+          gx: 0.12
+          gy: 0.12
+        }
+      ]
+    }
+    {
+      type: RegionPart
+      name: azimut-light
+      mirror: false
+      outline: false
+      blending: additive
+      layerOffset: -0.025
+      x: 0
+      y: -1.25
+      xScl: 0.05
+      yScl: 0.05
+      growX: 0.1
+      growY: 0.1
       color: ffffff00
       colorTo: ffffffff
       progress: {
@@ -218,6 +516,11 @@ drawer: {
                   amount: 0.7
                 }
                 {
+                  op: absin
+                  scl: 3
+                  mag: 0.25
+                }
+                {
                   op: inv
                 }
               ]
@@ -225,20 +528,6 @@ drawer: {
           }
         ]
       }
-      moves: [
-        {
-          progress: {
-            type: time
-            op: loop
-            time: 200
-          }
-          rot: -360
-        }
-        {
-          progress: warmup
-          rot: -90
-        }
+    }
       ]
     }
-  ]
-}
