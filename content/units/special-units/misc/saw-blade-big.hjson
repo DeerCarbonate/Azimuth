@@ -14,11 +14,11 @@ hidden: true
 targetAir: false
 envDisabled: 0
 envEnabled: -1
-speed: 1.75
+speed: 1.7
 rotateSpeed: 0
-lifetime: 345
+lifetime: 300
 fogRadius: 0
-health: 3250
+health: 3100
 armor: 10
 loopSoundVolume: 0
 engineSize: 0
@@ -46,7 +46,7 @@ deathExplosionEffect: {
         baseRotation: 73
         useRotation: false
         interp: pow5Out
-        colorFrom: fcf0bd84
+        colorFrom: efd6bd84
         colorTo: b0b0b000
         layer: 100.3
       }
@@ -60,7 +60,7 @@ deathExplosionEffect: {
       region: azimut-shockwave
       sizeFrom: 9
       sizeTo: 24
-      colorTo: fcf0bd00
+      colorTo: efd6bd00
       baseRotation: 180
       interp: pow3Out
     }
@@ -74,7 +74,7 @@ deathExplosionEffect: {
       sizeTo: 0
       interp: pow5Out
       sizeInterp: pow5In
-      colorFrom: fcf0bd84
+      colorFrom: efd6bd84
       colorTo: b0b0b000
     }
     {
@@ -90,12 +90,31 @@ deathExplosionEffect: {
       lenTo: 3
       strokeFrom: 4.5
       colorTo: b0b0b000
-      colorFrom: fcf0bd95
+      colorFrom: efd6bd95
       offset: 135
     }
   ]
 }
 abilities: [
+    {
+    effect: {
+      type: ParticleEffect
+      colorFrom: efd6bd40
+      colorTo: ffffff00
+      lifetime: 25
+      particles: 1
+      cone: 360
+      length: 0
+      baseLength: 0
+      spin: 0
+      sizeFrom: 4.5
+      sizeTo: 3.8
+      offset: 0
+    }
+    type: MoveEffectAbility
+    minVelocity: 0
+    interval: 3
+  }
   {
     type: EnergyFieldAbility
     maxTargets: 10
@@ -205,7 +224,7 @@ weapons: [
           lenFrom: 4.5
           lenTo: 0
           colorFrom: ffffff
-          colorTo: fcf0bd
+          colorTo: efd6bd
           cone: 5
           interp: pow2
           sizeInterp: pow3In
@@ -213,36 +232,36 @@ weapons: [
       ]
       armorMultiplier: 0.9
       buildingDamageMultiplier: 0.15
-      backColor: fcf0bd
+      backColor: efd6bd
       frontColor: ffffff
       height: 8
       width: 6
       lifetime: 40
       damage: 50
       speed: 4.8
-      trailColor: fcf0bd
+      trailColor: efd6bd
       trailLength: 4
       trailWidth: 1.3
       smokeEffect: none
       collidesTiles: true
       keepVelocity: true
       collidesAir: true
-      homingPower: 0.09
-      homingRange: 50
+      homingPower: 0.13
+      homingRange: 70
       homingDelay: 4
       weaveMag: 2
       weaveScale: 6
       despawnEffect: {
         type: ExplosionEffect
         lifetime: 15
-        waveColor: fcf0bd
+        waveColor: efd6bd
         waveStroke: 1.2
         waveRad: 2.5
-        smokeColor: fcf0bd
+        smokeColor: efd6bd
         smokeSizeBase: 0
         smokeSize: 5.5
         smokes: 0
-        sparkColor: fcf0bd
+        sparkColor: efd6bd
         sparkStroke: 1.6
         sparkRad: 17.5
         sparkLen: 2
@@ -251,14 +270,14 @@ weapons: [
       hitEffect: {
         type: ExplosionEffect
         lifetime: 15
-        waveColor: fcf0bd
+        waveColor: efd6bd
         waveStroke: 1.2
         waveRad: 2.5
-        smokeColor: fcf0bd
+        smokeColor: efd6bd
         smokeSizeBase: 0
         smokeSize: 5.5
         smokes: 0
-        sparkColor: fcf0bd
+        sparkColor: efd6bd
         sparkStroke: 1.6
         sparkRad: 17.5
         sparkLen: 2
@@ -285,59 +304,69 @@ weapons: [
       buildingDamageMultiplier: 0.15
       killShooter: true
       hitSound: explosion
-      shootEffect: [
-        {
-          type: ParticleEffect
-          followParent: false
-          colorFrom: ffffff
-          colorTo: fcf0bd00
-          particles: 12
-          cone: 360
-          length: 80
-          sizeFrom: 5
-          sizeTo: 0
-          lifetime: 50
-          interp: pow3Out
-        }
-        {
-          type: WaveEffect
-          followParent: false
-          lifetime: 40
-          sizeFrom: 10
-          sizeTo: 70
-          strokeFrom: 5
-          strokeTo: 0
-          colorFrom: ffffff80
-          colorTo: fcf0bd00
-          interp: pow3Out
-        }
-      ]
-      hitEffect: [
-        {
-          type: ParticleEffect
-          colorFrom: ffffff
-          colorTo: fcf0bd00
-          particles: 12
-          cone: 360
-          length: 80
-          sizeFrom: 5
-          sizeTo: 0
-          lifetime: 50
-          interp: pow3Out
-        }
-        {
-          type: WaveEffect
-          lifetime: 40
-          sizeFrom: 10
-          sizeTo: 70
-          strokeFrom: 5
-          strokeTo: 0
-          colorFrom: ffffff80
-          colorTo: fcf0bd00
-          interp: pow3Out
-        }
-      ]
+      shootEffect: none
+      smokeEffect: none
       despawnEffect: none
+      fragBullets: 9
+      fragSpread: 60
+      fragRandomSpread: 0.2
+      fragAngle: 0
+      fragBullet: {
+      type: BasicBulletType
+      armorMultiplier: 0.9
+      buildingDamageMultiplier: 0.15
+      backColor: efd6bd
+      frontColor: ffffff
+      height: 8
+      width: 6
+      lifetime: 40
+      damage: 50
+      speed: 4.8
+      trailColor: efd6bd
+      trailLength: 4
+      trailWidth: 1.3
+      smokeEffect: none
+      collidesTiles: true
+      keepVelocity: true
+      collidesAir: true
+      homingPower: 0.13
+      homingRange: 70
+      homingDelay: 4
+      weaveMag: 2
+      weaveScale: 6
+      despawnEffect: {
+        type: ExplosionEffect
+        lifetime: 15
+        waveColor: efd6bd
+        waveStroke: 1.2
+        waveRad: 2.5
+        smokeColor: efd6bd
+        smokeSizeBase: 0
+        smokeSize: 5.5
+        smokes: 0
+        sparkColor: efd6bd
+        sparkStroke: 1.6
+        sparkRad: 17.5
+        sparkLen: 2
+        sparks: 3
+      }
+      hitEffect: {
+        type: ExplosionEffect
+        lifetime: 15
+        waveColor: efd6bd
+        waveStroke: 1.2
+        waveRad: 2.5
+        smokeColor: efd6bd
+        smokeSizeBase: 0
+        smokeSize: 5.5
+        smokes: 0
+        sparkColor: efd6bd
+        sparkStroke: 1.6
+        sparkRad: 17.5
+        sparkLen: 2
+        sparks: 3
+      }
+      }
     }
   }
 ]
@@ -348,8 +377,8 @@ parts: [
     outline: false
     layer: 110.2
     blending: additive
-    xScl: 1.5
-    yScl: 1.5
+    xScl: 2
+    yScl: 2
     growX: -1
     growY: -1
     color: ffffff6a
@@ -358,7 +387,7 @@ parts: [
       type: life
       op: compress
       start: 0
-      end: 0.5
+      end: 0.9
     }
   }
   {
@@ -424,7 +453,7 @@ parts: [
     hollow: true
     circle: true
     layer: 109
-    color: fcf0bd
+    color: efd6bd
     stroke: 8
     strokeTo: 0
     radius: 2.3

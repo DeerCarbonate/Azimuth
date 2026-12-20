@@ -41,7 +41,7 @@ shootCone: 9
 recoil: 3.5
 shootY: 8.5
 reload: 650
-range: 500
+range: 475
 targetAir: true
 targetGround: true
 moveWhileCharging: true
