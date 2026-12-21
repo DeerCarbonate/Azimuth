@@ -20,11 +20,10 @@ coolant: {
   liquid: swartzite
   amount: 0.0500
 }
-
 shootCone: 9
 recoil: 3.5
 shootY: 8.5
-reload: 525
+reload: 445
 range: 385
 targetAir: true
 targetGround: true
