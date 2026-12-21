@@ -440,9 +440,9 @@ titanite: {
 hasPower: false
 hasLiquids: false
 requirements: [
-  cobalt/90,
-  venerium/120
-  platinum/85
+  cobalt/85,
+  venerium/110
+  platinum/75
   geliarin/10
 ]
 category: turret

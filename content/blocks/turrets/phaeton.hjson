@@ -13,7 +13,6 @@ consumes: {
 }
 shoot: {
   firstShotDelay: 50
-  shotDelay: 95
   shots: 1
 }
 coolant: {
@@ -21,27 +20,12 @@ coolant: {
   liquid: swartzite
   amount: 0.0500
 }
-research: {
-  parent: priority
-  planet: gelion
-  requirements: [
-    cobalt/120
-    compound/65
-    caterium/95
-    geliarin/150
-  ]
-  objectives: [
-    {
-      type: SectorComplete
-      preset: fourteen
-    }
-  ]
-}
+
 shootCone: 9
 recoil: 3.5
 shootY: 8.5
-reload: 650
-range: 475
+reload: 525
+range: 385
 targetAir: true
 targetGround: true
 moveWhileCharging: true
