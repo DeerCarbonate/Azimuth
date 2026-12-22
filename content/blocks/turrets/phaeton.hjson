@@ -122,7 +122,7 @@ ammoTypes: {
       sizeTo: 0
       colorTo: efd6bd75
       baseRotation: 0
-      offsetY: -6
+      offsetX: -6
     }
     ]
     type: BulletType
@@ -229,7 +229,7 @@ drawer: {
       outline: false
       layerOffset: 0.001
       heatColor: efd6bd
-      heatProgress: heat
+      heatProgress: warmup
       x: 0
       y: 0
     }
