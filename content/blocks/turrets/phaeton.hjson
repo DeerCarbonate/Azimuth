@@ -228,6 +228,8 @@ drawer: {
       mirror: false
       outline: false
       layerOffset: 0.001
+      heatColor: efd6bd
+      heatProgress: heat
       x: 0
       y: 0
     }
