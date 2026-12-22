@@ -30,68 +30,129 @@ deathExplosionEffect: {
   type: MultiEffect
   effects: [
     {
-      type: RadialEffect
-      rotationSpacing: 90
-      rotationOffset: 0
-      lengthOffset: 2
-      amount: 2
-      effect: {
-        type: ParticleEffect
-        particles: 5
-        length: 120
-        lifetime: 290
-        sizeFrom: 1.7
-        sizeTo: 7.2
-        cone: 2
-        baseRotation: 73
-        useRotation: false
-        interp: pow5Out
-        colorFrom: efd6bd84
-        colorTo: b0b0b000
-        layer: 100.3
-      }
-    }
-    {
+      type: ParticleEffect
+      region: azimut-light
       followParent: false
       length: 0
-      lifetime: 40
       particles: 1
       cone: 0
+      lifetime: 18
+      sizeFrom: 70
+      sizeTo: 0
+      colorFrom: ffffff
+      colorTo: efd6bd00
+      interp: pow2Out
+    }
+    {
+      type: ParticleEffect
       region: azimut-shockwave
+      followParent: false
+      length: 0
+      particles: 1
+      cone: 0
+      lifetime: 40
       sizeFrom: 9
-      sizeTo: 24
+      sizeTo: 26
+      colorFrom: ffffff
       colorTo: efd6bd00
       baseRotation: 180
       interp: pow3Out
     }
     {
-      type: ParticleEffect
-      lifetime: 40
-      baseLength: 2
-      length: 25
-      particles: 5
-      sizeFrom: 5
-      sizeTo: 0
-      interp: pow5Out
-      sizeInterp: pow5In
-      colorFrom: efd6bd84
-      colorTo: b0b0b000
+      type: WaveEffect
+      followParent: false
+      lifetime: 28
+      sizeFrom: 6
+      sizeTo: 85
+      strokeFrom: 6
+      strokeTo: 0
+      colorFrom: ffffff
+      colorTo: efd6bd00
+      interp: pow4Out
+    }
+    {
+      type: WaveEffect
+      followParent: false
+      lifetime: 45
+      sizeFrom: 4
+      sizeTo: 120
+      strokeFrom: 2
+      strokeTo: 0
+      colorFrom: efd6bdb0
+      colorTo: efd6bd00
+      interp: pow2Out
     }
     {
       type: ParticleEffect
       line: true
-      particles: 20
-      lifetime: 45
+      particles: 16
+      lifetime: 40
+      length: 105
       interp: circleOut
-      length: 90
-      strokeTo: 2.5
+      lenFrom: 10
+      lenTo: 2
+      strokeFrom: 3.5
+      strokeTo: 0.5
       lightColor: fff5b0
-      lenFrom: 8
-      lenTo: 3
-      strokeFrom: 4.5
-      colorTo: b0b0b000
-      colorFrom: efd6bd95
-      offset: 135
+      colorFrom: ffffff
+      colorTo: efd6bd00
+    }
+    {
+      type: ParticleEffect
+      line: true
+      particles: 24
+      lifetime: 22
+      length: 60
+      interp: pow2Out
+      lenFrom: 5
+      lenTo: 0
+      strokeFrom: 1.6
+      strokeTo: 0
+      colorFrom: fff5b0
+      colorTo: efd6bd00
+    }
+    {
+      type: RadialEffect
+      amount: 6
+      rotationSpacing: 60
+      rotationOffset: 30
+      lengthOffset: 4
+      effect: {
+        type: ParticleEffect
+        particles: 3
+        length: 60
+        lifetime: 85
+        sizeFrom: 2
+        sizeTo: 9
+        cone: 12
+        interp: pow3Out
+        colorFrom: efd6bd80
+        colorTo: 7a7a7a00
+      }
+    }
+    {
+      type: ParticleEffect
+      particles: 10
+      lifetime: 75
+      length: 35
+      baseLength: 3
+      sizeFrom: 4
+      sizeTo: 12
+      interp: pow3Out
+      colorFrom: efd6bd70
+      colorTo: 6e6e6e00
+    }
+    {
+      type: ParticleEffect
+      particles: 10
+      lifetime: 120
+      length: 75
+      baseLength: 6
+      sizeFrom: 2
+      sizeTo: 0
+      interp: pow3Out
+      colorFrom: ffe9a8
+      colorTo: efd6bd00
     }
   ]
 }
@@ -120,7 +181,7 @@ abilities: [
     maxTargets: 10
     damage: 25
     reload: 5
-    range: 55
+    range: 65
     color: 000000
     status: pierced
     statusDuration: 40
@@ -156,7 +217,7 @@ abilities: [
     maxTargets: 10
     damage: 45
     reload: 5
-    range: 35
+    range: 45
     color: 000000
     status: pierced
     statusDuration: 50
@@ -293,7 +354,7 @@ weapons: [
     alwaysShooting: true
     shoot: {
       type: ShootSpread
-      firstShotDelay: 344
+      firstShotDelay: 294
     }
     bullet: {
       type: ExplosionBulletType
@@ -307,66 +368,7 @@ weapons: [
       shootEffect: none
       smokeEffect: none
       despawnEffect: none
-      fragBullets: 9
-      fragSpread: 60
-      fragRandomSpread: 0.2
-      fragAngle: 0
-      fragBullet: {
-      type: BasicBulletType
-      armorMultiplier: 0.9
-      buildingDamageMultiplier: 0.15
-      backColor: efd6bd
-      frontColor: ffffff
-      height: 8
-      width: 6
-      lifetime: 40
-      damage: 50
-      speed: 4.8
-      trailColor: efd6bd
-      trailLength: 4
-      trailWidth: 1.3
-      smokeEffect: none
-      collidesTiles: true
-      keepVelocity: true
-      collidesAir: true
-      homingPower: 0.13
-      homingRange: 70
-      homingDelay: 4
-      weaveMag: 2
-      weaveScale: 6
-      despawnEffect: {
-        type: ExplosionEffect
-        lifetime: 15
-        waveColor: efd6bd
-        waveStroke: 1.2
-        waveRad: 2.5
-        smokeColor: efd6bd
-        smokeSizeBase: 0
-        smokeSize: 5.5
-        smokes: 0
-        sparkColor: efd6bd
-        sparkStroke: 1.6
-        sparkRad: 17.5
-        sparkLen: 2
-        sparks: 3
-      }
-      hitEffect: {
-        type: ExplosionEffect
-        lifetime: 15
-        waveColor: efd6bd
-        waveStroke: 1.2
-        waveRad: 2.5
-        smokeColor: efd6bd
-        smokeSizeBase: 0
-        smokeSize: 5.5
-        smokes: 0
-        sparkColor: efd6bd
-        sparkStroke: 1.6
-        sparkRad: 17.5
-        sparkLen: 2
-        sparks: 3
-      }
-      }
+      hitEffect: none
     }
   }
 ]
@@ -390,64 +392,114 @@ parts: [
       end: 0.9
     }
   }
-  {
-    type: RegionPart
-    x: 0
-    y: 0
-    suffix: -blade-blur
-    outline: false
-    layer: 116
-    moveRot: 360
-    growX: -1
-    growY: -1
-    progress: {
-      type: time
-      op: loop
-      time: 10
-    }
-    growProgress: {
-      type: life
-      ops: [
-        {
-          op: delay
-          amount: 0.9
-        }
-        {
-          op: curve
-          interp: pow5In
-        }
-      ]
-    }
+{
+  type: RegionPart
+  x: 0
+  y: 0
+  suffix: -blade-blur
+  outline: false
+  layer: 116
+  moveRot: 360
+  xScl: 0
+  yScl: 0
+  growX: 1
+  growY: 1
+  progress: {
+    type: time
+    op: loop
+    time: 10
   }
-  {
-    type: RegionPart
-    x: 0
-    y: 0
-    suffix: -blade-small-blur
-    outline: false
-    layer: 116
-    moveRot: -360
-    growX: -1
-    growY: -1
-    progress: {
-      type: time
-      op: loop
-      time: 10
-    }
-    growProgress: {
-      type: life
-      ops: [
-        {
-          op: delay
-          amount: 0.9
+  growProgress: {
+    type: life
+    ops: [
+      {
+        op: compress
+        start: 0
+        end: 0.24
+      }
+      {
+        op: curve
+        interp: pow3Out
+      }
+      {
+        op: min
+        other: {
+          type: life
+          ops: [
+            {
+              op: delay
+              amount: 0.9
+            }
+            {
+              op: clamp
+            }
+            {
+              op: curve
+              interp: pow5In
+            }
+            {
+              op: inv
+            }
+          ]
         }
-        {
-          op: curve
-          interp: pow5In
-        }
-      ]
-    }
+      }
+    ]
   }
+}
+{
+  type: RegionPart
+  x: 0
+  y: 0
+  suffix: -blade-small-blur
+  outline: false
+  layer: 116
+  moveRot: -360
+  xScl: 0
+  yScl: 0
+  growX: 1
+  growY: 1
+  progress: {
+    type: time
+    op: loop
+    time: 10
+  }
+  growProgress: {
+    type: life
+    ops: [
+      {
+        op: compress
+        start: 0
+        end: 0.24
+      }
+      {
+        op: curve
+        interp: pow3Out
+      }
+      {
+        op: min
+        other: {
+          type: life
+          ops: [
+            {
+              op: delay
+              amount: 0.9
+            }
+            {
+              op: clamp
+            }
+            {
+              op: curve
+              interp: pow5In
+            }
+            {
+              op: inv
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
   {
     type: ShapePart
     hollow: true
