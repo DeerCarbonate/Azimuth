@@ -16,7 +16,7 @@ envDisabled: 0
 envEnabled: -1
 speed: 1.7
 rotateSpeed: 0
-lifetime: 245
+lifetime: 295
 fogRadius: 0
 health: 2100
 armor: 10

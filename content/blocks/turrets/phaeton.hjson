@@ -23,8 +23,8 @@ coolant: {
 shootCone: 9
 recoil: 3.5
 shootY: 8.5
-reload: 445
-range: 385
+reload: 475
+range: 445
 targetAir: true
 targetGround: true
 moveWhileCharging: true

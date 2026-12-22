@@ -63,8 +63,8 @@ drillEffect: [
     sound: explosionArtillery
     minPitch: 0.8
     maxPitch: 0.9
-    minVolume: 0.15
-    maxVolume: 0.25
+    minVolume: 0.05
+    maxVolume: 0.15
     effect: none
   }
     {
@@ -72,8 +72,8 @@ drillEffect: [
     sound: explosionHollow
     minPitch: 1.4
     maxPitch: 1.5
-    minVolume: 0.15
-    maxVolume: 0.2
+    minVolume: 0.05
+    maxVolume: 0.1
     effect: none
   }
 ]
