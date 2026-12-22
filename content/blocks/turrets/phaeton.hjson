@@ -8,6 +8,13 @@ alwaysUnlocked: false
 squareSprite: false
 loopSound: loopThoriumReactor
 loopSoundVolume: 0.9
+research: {
+  parent: "byte"
+  planet: gelion
+    "requirements": [
+	  byte/1
+]
+}
 consumes: {
   power: 4.5
 }

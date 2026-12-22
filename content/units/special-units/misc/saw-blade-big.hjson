@@ -415,7 +415,7 @@ parts: [
       {
         op: compress
         start: 0
-        end: 0.24
+        end: 0.28
       }
       {
         op: curve
@@ -469,7 +469,7 @@ parts: [
       {
         op: compress
         start: 0
-        end: 0.24
+        end: 0.28
       }
       {
         op: curve
