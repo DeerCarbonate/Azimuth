@@ -113,15 +113,16 @@ ammoTypes: {
     {
       followParent: false
       length: 0
-      layer: 95
-      lifetime: 20
+      layer: 45
+      lifetime: 30
       particles: 1
       cone: 0
       region: azimut-long-triangle
-      sizeFrom: 28
+      sizeFrom: 32
       sizeTo: 0
       colorTo: efd6bd75
       baseRotation: 0
+      offsetY: -6
     }
     ]
     type: BulletType
