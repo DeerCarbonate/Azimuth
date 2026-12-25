@@ -42,8 +42,10 @@ The planet is called Gelion.</h3>
 <hr>
 <h3 align="center">Languages</h3>
 <ul>
-  <li>Russian (95% translated)</li>
+  <li>Russian (98% translated)</li>
   <li>English (100% translated)</li>
+  <li>China (89% translated)</li>
+  <li>Spanish (?% translated)</li>
   <li>Want to add your language? Feel free to submit a Pull Request!</li>
 </ul>
 <hr>
