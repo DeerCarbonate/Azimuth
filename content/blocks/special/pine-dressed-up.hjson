@@ -1,0 +1,21 @@
+type: TreeBlock
+health: 50
+armor: 2
+size: 1
+destructible: true
+breakable: true
+category: effect
+requirements: [
+    cobalt/10
+    venerium/5
+    platinum/3
+    compound/5
+]
+research: {
+    parent: "pine"
+    planet: gelion
+    requirements: [
+        cobalt/100
+        compound/25
+    ]
+}

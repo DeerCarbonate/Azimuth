@@ -1,0 +1,21 @@
+type: TreeBlock
+health: 50
+armor: 2
+size: 1
+destructible: true
+breakable: true
+category: effect
+requirements: [
+    cobalt/10
+    venerium/5
+    raw-platinum/3
+]
+research: {
+    parent: "core-forum"
+    planet: gelion
+    requirements: [
+        cobalt/35
+        venerium/25
+        raw-platinum/5
+    ]
+}
