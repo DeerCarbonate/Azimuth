@@ -1,0 +1,35 @@
+type: SeaBush
+size: 1
+health: 5
+category: effect
+requirements: [
+    cobalt/1
+]
+research: {
+    parent: "holydays-pine"
+    planet: gelion
+    requirements: [
+        cobalt/50
+    ]
+    objectives: [
+    {
+      type: OnSector
+      preset: "threes"
+    }
+ ]
+}
+destructible: true
+breakable: true
+alwaysReplace: false
+instantDeconstruct: false
+unitMoveBreakable: false
+solid: false
+# на запомнить, це количество веток
+lobesMin: 7
+lobesMax: 9
+# це градусы розмаха
+magMin: 2
+magMax: 5
+# период качки вот этих веток
+sclMin: 40
+sclMax: 60

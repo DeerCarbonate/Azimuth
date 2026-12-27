@@ -1,0 +1,40 @@
+type: GenericCrafter
+size: 1
+health: 10
+category: effect
+requirements: [
+    venerium/3
+]
+research: {
+    parent: "garland-blue"
+    planet: gelion
+    requirements: [
+        venerium/25
+    ]
+    objectives: [
+    {
+      type: OnSector
+      preset: "twos"
+    }
+ ]
+}
+hasItems: false
+solid: false
+ambientSound: none
+drawer: {
+    type: DrawMulti
+    drawers: [
+        {
+            type: DrawDefault
+        }
+        {
+            type: DrawGlowRegion
+            suffix: -light
+            color: ae5cff
+            blending: additive
+            alpha: 1
+            glowIntensity: 1
+            glowScale: 20
+        }
+    ]
+}

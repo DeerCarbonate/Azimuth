@@ -12,7 +12,7 @@ requirements: [
     compound/5
 ]
 research: {
-    parent: "pine"
+    parent: "holydays-pine"
     planet: gelion
     requirements: [
         cobalt/100
