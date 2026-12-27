@@ -32,6 +32,7 @@ drawer: {
             suffix: -light
             color: ae5cff
             blending: additive
+            layer: 70.5
             alpha: 1
             glowIntensity: 1
             glowScale: 20
