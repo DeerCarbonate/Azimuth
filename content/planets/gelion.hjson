@@ -58,8 +58,8 @@ cloudMesh: [
     type: HexSkyMesh
     speed: 0.6
     divisions: 5
-    radius: 0.135
-    color: e0e6e259
+    radius: 0.11
+    color: e0e6e236
     octaves: 3
     persistence: 0.3
     thresh: 0.49
@@ -68,8 +68,8 @@ cloudMesh: [
     type: HexSkyMesh
     speed: 1.6
     divisions: 5
-    radius: 0.165
-    color: b0ccbb45
+    radius: 0.135
+    color: b0ccbb25
     octaves: 3.2
     persistence: 0.2
     thresh: 0.51
@@ -78,8 +78,8 @@ cloudMesh: [
     type: HexSkyMesh
     speed: 0.9
     divisions: 5
-    radius: 0.205
-    color: c9cdb756
+    radius: 0.175
+    color: c9cdb736
     octaves: 3.3
     persistence: 0.4
     thresh: 0.57

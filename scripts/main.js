@@ -44,6 +44,7 @@ require("icon");
 require("liquid-packager");
 require("liquid-unpacker");
 require("mechanical-quarry");
+require("planet");
 
 const FollowAllyAI = require("followai");
 
