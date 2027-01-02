@@ -23,19 +23,6 @@ iconColor: b1a741
 landCloudColor: ed6542
 icon: planet
 bloom: false
-allowLaunchToNumbered: false    
-mesh: [
- {
- //gray
-    type: NoiseMesh
-    seed: 65544
-    color1: "87899b"
-    color2: "606169"
-    divisions: 5
-    radius: 0.88888888
-    octaves: 6
-    persistence: 0.6
-    mag: 0.43
- }
-]
+allowLaunchToNumbered: false  
+// ok there's no poing of keeping meshes, so, yeah, bai-baiiii!!!! (my .js script overrides it completely)  
 alwaysUnlocked: true

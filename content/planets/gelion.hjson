@@ -24,34 +24,7 @@ icon: planet
 bloom: false
 allowLaunchToNumbered: false    
 defaultCore: "core-forum"
-mesh: [
- {
-  //yellow
-    type: NoiseMesh
-    seed: 6
-    divisions: 5.7
-    radius: 0.732
-    color1: a49567
-    color2: 5b6765
-    octaves: 4.4
-    persistence: 0.9
-    scale: 0.42
-    mag: 3.1
-  }
-  {
- //brown
-    type: NoiseMesh
-    seed: 125
-    color1: 6a4b4190
-    color2: f9e8e260
-    divisions: 5.7
-    radius: 0.892
-    octaves: 3
-    persistence: 0.9
-    scale: 0.0001
-    mag: 1
- }
-]
+// ok there's no poing of keeping meshes, so, yeah, bai-baiiii!!!! (my .js script overrides it completely)
 alwaysUnlocked: true
 cloudMesh: [
   {
